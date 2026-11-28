@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0a0a14">
+  <title>Shadow Duel — Top-Down Shooter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hp-bar">
+        <div class="hp-fill" id="hpFill"></div>
+        <span class="hp-text" id="hpText">100</span>
+      </div>
+      <div class="score" id="scoreEl">0 : 0</div>
+    </div>
+
+    <!-- Джойстики -->
+    <div class="joystick-zone left" id="moveZone">
+      <div class="joystick-base" id="moveBase">
+        <div class="joystick-knob" id="moveKnob"></div>
+      </div>
+    </div>
+    <div class="joystick-zone right" id="shootZone">
+      <div class="joystick-base" id="shootBase">
+        <div class="joystick-knob" id="shootKnob"></div>
+      </div>
+    </div>
+
+    <!-- Меню -->
+    <div id="menu" class="overlay">
+      <h1>SHADOW DUEL</h1>
+      <p class="subtitle">Top-Down Shooter · 1v1</p>
+      <button id="createBtn" class="btn primary">Создать комнату</button>
+      <div class="join-row">
+        <input id="roomInput" placeholder="КОД" maxlength="6" autocapitalize="characters">
+        <button id="joinBtn" class="btn">Войти</button>
+      </div>
+      <div id="status" class="status">Готов к бою</div>
+      <div class="hint">Левый джойстик — движение · Правый — прицел и огонь</div>
+    </div>
+
+    <!-- Экран конца матча -->
+    <div id="gameover" class="overlay hidden">
+      <h1 id="resultTitle">Победа!</h1>
+      <p id="resultScore" class="subtitle">0 : 0</p>
+      <button id="restartBtn" class="btn primary">Реванш</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="game.js"></script>
+</body>
+        </html>
