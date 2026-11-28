@@ -1,0 +1,115 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: #0a0a14; color: #e0e0ff;
+  font-family: system-ui, -apple-system, sans-serif;
+  user-select: none; -webkit-user-select: none;
+  touch-action: none;
+}
+#game-wrap {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+canvas { display: block; background: #0d0d1a; }
+
+/* HUD */
+#hud {
+  position: absolute; top: env(safe-area-inset-top, 12px); left: 0; right: 0;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 18px; pointer-events: none; z-index: 5;
+}
+.hp-bar {
+  position: relative; width: 140px; height: 22px;
+  background: rgba(255,255,255,.08); border-radius: 11px;
+  overflow: hidden; border: 1px solid rgba(110,231,255,.3);
+}
+.hp-fill {
+  height: 100%; width: 100%;
+  background: linear-gradient(90deg, #6ee7ff, #a78bfa);
+  transition: width .15s ease-out;
+}
+.hp-text {
+  position: absolute; inset: 0; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #0a0a14;
+  text-shadow: 0 0 4px rgba(255,255,255,.5);
+}
+.score {
+  font-size: 20px; font-weight: 700; letter-spacing: 2px;
+  color: #a78bfa; text-shadow: 0 0 12px rgba(167,139,250,.6);
+}
+
+/* Джойстики */
+.joystick-zone {
+  position: absolute; bottom: env(safe-area-inset-bottom, 0);
+  width: 45%; height: 55%; z-index: 4;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 24px;
+}
+.joystick-zone.left  { left: 0; }
+.joystick-zone.right { right: 0; }
+.joystick-base {
+  width: 130px; height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(110,231,255,.12), rgba(110,231,255,.03));
+  border: 2px solid rgba(110,231,255,.25);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.joystick-zone.right .joystick-base {
+  background: radial-gradient(circle, rgba(255,110,140,.12), rgba(255,110,140,.03));
+  border-color: rgba(255,110,140,.3);
+}
+.joystick-knob {
+  width: 58px; height: 58px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #6ee7ff, #3a7a9a);
+  box-shadow: 0 0 20px rgba(110,231,255,.5);
+  will-change: transform;
+}
+.joystick-zone.right .joystick-knob {
+  background: radial-gradient(circle at 35% 35%, #ff6e8c, #9a3a4a);
+  box-shadow: 0 0 20px rgba(255,110,140,.5);
+}
+
+/* Оверлеи */
+.overlay {
+  position: absolute; inset: 0; z-index: 10;
+  background: rgba(10,10,20,.92); backdrop-filter: blur(12px);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 24px; text-align: center; gap: 14px;
+}
+.overlay.hidden { display: none; }
+.overlay h1 {
+  font-size: 34px; letter-spacing: 3px;
+  background: linear-gradient(90deg, #6ee7ff, #a78bfa, #ff6e8c);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.subtitle { color: #8888aa; font-size: 14px; letter-spacing: 1px; }
+
+.btn {
+  padding: 14px 28px; border-radius: 12px; border: none;
+  background: rgba(255,255,255,.08); color: #e0e0ff;
+  font-size: 16px; font-weight: 600; font-family: inherit;
+  cursor: pointer; transition: .2s; min-width: 200px;
+}
+.btn:active { transform: scale(.96); }
+.btn.primary {
+  background: linear-gradient(135deg, #6ee7ff, #a78bfa);
+  color: #0a0a14;
+  box-shadow: 0 6px 24px rgba(110,231,255,.35);
+}
+.btn:disabled { opacity: .4; }
+
+.join-row { display: flex; gap: 8px; }
+.join-row input {
+  width: 130px; padding: 12px; text-align: center;
+  border-radius: 12px; border: 1px solid rgba(110,231,255,.3);
+  background: rgba(255,255,255,.05); color: #fff;
+  font-size: 18px; letter-spacing: 4px; font-weight: 700;
+  text-transform: uppercase; outline: none;
+}
+.join-row .btn { min-width: auto; padding: 12px 24px; }
+
+.status { font-size: 13px; color: #6ee7ff; min-height: 18px; }
+.hint { font-size: 11px; color: #555570; max-width: 320px; line-height: 1.5; margin-top: 8px; }
